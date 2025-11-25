@@ -1,0 +1,884 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comprehensive user's manual for the Creed-to-Commerce Toolkit - Build Islamic business apps that align faith with profit">
+    <meta name="author" content="Zaid Adib Ansari">
+    <title>Creed-to-Commerce Toolkit - User's Manual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: linear-gradient(to bottom right, #ecfdf5, #f0fdf4);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+            border: 2px solid #d1fae5;
+        }
+
+        /* Header */
+        .bismillah {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-radius: 12px;
+            color: white;
+        }
+
+        .bismillah-arabic {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-family: serif;
+        }
+
+        .bismillah-english {
+            font-size: 1rem;
+            color: #d1fae5;
+        }
+
+        h1 {
+            color: #065f46;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #059669;
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #d1fae5;
+        }
+
+        h3 {
+            color: #065f46;
+            font-size: 1.4rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            color: #059669;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: linear-gradient(to right, #fef3c7, #fde68a);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 4px solid #d97706;
+        }
+
+        .toc h2 {
+            margin-top: 0;
+            color: #78350f;
+            border-bottom: 2px solid #f59e0b;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc li {
+            margin: 10px 0;
+        }
+
+        .toc a {
+            color: #92400e;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: #d97706;
+            text-decoration: underline;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* Code blocks */
+        code {
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #059669;
+        }
+
+        pre {
+            background: #1f2937;
+            color: #d1fae5;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-left: 4px solid #059669;
+        }
+
+        pre code {
+            background: none;
+            color: #d1fae5;
+            padding: 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+
+        th {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #d1fae5;
+        }
+
+        tr:hover {
+            background: #f0fdf4;
+        }
+
+        /* Alert boxes */
+        .alert {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: linear-gradient(to right, #dbeafe, #e0e7ff);
+            border-color: #2563eb;
+            color: #1e3a8a;
+        }
+
+        .alert-success {
+            background: linear-gradient(to right, #d1fae5, #ecfdf5);
+            border-color: #059669;
+            color: #065f46;
+        }
+
+        .alert-warning {
+            background: linear-gradient(to right, #fef3c7, #fde68a);
+            border-color: #d97706;
+            color: #78350f;
+        }
+
+        .alert-danger {
+            background: linear-gradient(to right, #fee2e2, #fecaca);
+            border-color: #dc2626;
+            color: #7f1d1d;
+        }
+
+        /* Feature boxes */
+        .feature-box {
+            background: white;
+            border: 2px solid #d1fae5;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.1);
+        }
+
+        .feature-box h4 {
+            margin-top: 0;
+            color: #059669;
+        }
+
+        /* Button */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            background: linear-gradient(to right, #fef3c7, #fde68a);
+            border-radius: 8px;
+            border: 2px solid #f59e0b;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            color: #78350f;
+        }
+
+        .footer strong {
+            color: #92400e;
+            font-size: 1.1em;
+        }
+
+        /* Checkmark */
+        .checkmark {
+            color: #059669;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .bismillah-arabic {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+                border: none;
+            }
+
+            .nav-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="bismillah">
+            <div class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="bismillah-english">In the name of Allah, the Most Gracious, the Most Merciful</div>
+        </div>
+
+        <h1>Creed-to-Commerce Toolkit</h1>
+        <p style="text-align: center; font-size: 1.2em; color: #059669; margin-bottom: 30px;">
+            <strong>User's Manual</strong>
+        </p>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>Table of Contents</h2>
+            <ul>
+                <li><a href="#introduction">1. Introduction</a></li>
+                <li><a href="#getting-started">2. Getting Started</a></li>
+                <li><a href="#navigation">3. Navigation Guide</a></li>
+                <li><a href="#tutorial">4. Step-by-Step Tutorial</a></li>
+                <li><a href="#features">5. Features Overview</a></li>
+                <li><a href="#troubleshooting">6. Troubleshooting</a></li>
+                <li><a href="#sharing">7. Sharing Your Results</a></li>
+                <li><a href="#technical">8. Technical Information</a></li>
+                <li><a href="#resources">9. Additional Resources</a></li>
+                <li><a href="#about">10. About the Creator</a></li>
+                <li><a href="#faq">11. FAQ</a></li>
+            </ul>
+        </div>
+
+        <!-- Introduction -->
+        <h2 id="introduction">Introduction</h2>
+
+        <h3>What is the Creed-to-Commerce Toolkit?</h3>
+        <p>
+            The Creed-to-Commerce Toolkit is an interactive web application designed to help Muslim entrepreneurs build Islamic business applications that align faith with profit through strategic storytelling. Unlike traditional business tools that focus solely on market metrics, this toolkit grounds your entrepreneurial journey in Islamic principles first.
+        </p>
+
+        <h3>Purpose</h3>
+        <p>This toolkit guides you through a 5-step process to:</p>
+        <ul>
+            <li>Establish a spiritual foundation for your business</li>
+            <li>Assess your market position and goals</li>
+            <li>Generate app concepts aligned with Islamic values</li>
+            <li>Develop authentic storytelling frameworks</li>
+            <li>Create an actionable business plan</li>
+        </ul>
+
+        <h3>Who Should Use This Tool?</h3>
+        <ul>
+            <li>Muslim entrepreneurs starting new ventures</li>
+            <li>Business owners seeking to align their work with Islamic principles</li>
+            <li>Developers interested in creating faith-based applications</li>
+            <li>Educators teaching Islamic entrepreneurship</li>
+            <li>Community leaders supporting Muslim business initiatives</li>
+        </ul>
+
+        <!-- Getting Started -->
+        <h2 id="getting-started">Getting Started</h2>
+
+        <h3>System Requirements</h3>
+        <ul>
+            <li><strong>Web Browser:</strong> Chrome, Firefox, Safari, or Edge (latest versions)</li>
+            <li><strong>Internet Connection:</strong> Required for initial load</li>
+            <li><strong>Device:</strong> Works on desktop, tablet, and mobile devices</li>
+            <li><strong>No Installation Required:</strong> Runs entirely in your web browser</li>
+        </ul>
+
+        <h3>First-Time Setup</h3>
+        <ol>
+            <li>Access the application from wherever you've deployed it</li>
+            <li>Wait 5-10 seconds for the app to load</li>
+            <li>You'll see the Bismillah and the toolkit title</li>
+            <li>No account creation or login required</li>
+        </ol>
+
+        <!-- Navigation Guide -->
+        <h2 id="navigation">Navigation Guide</h2>
+
+        <h3>Understanding the Interface</h3>
+
+        <h4>Header Section</h4>
+        <p>At the top of the page, you'll see:</p>
+        <ul>
+            <li><strong>Bismillah</strong> in Arabic and English translation</li>
+            <li><strong>Toolkit Title:</strong> "Creed-to-Commerce Toolkit"</li>
+            <li><strong>Tagline:</strong> "Build Islamic business apps that align faith with profit through strategic storytelling"</li>
+        </ul>
+
+        <h4>Progress Indicator</h4>
+        <p>Below the header is a visual progress bar showing 5 steps:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Icon</th>
+                    <th>Step Name</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>📚</td>
+                    <td>Islamic Business Foundation</td>
+                    <td>Learn core Islamic business principles</td>
+                </tr>
+                <tr>
+                    <td>🎯</td>
+                    <td>Market Assessment</td>
+                    <td>Evaluate your current position</td>
+                </tr>
+                <tr>
+                    <td>💡</td>
+                    <td>App Concept Generator</td>
+                    <td>Discover personalized app ideas</td>
+                </tr>
+                <tr>
+                    <td>👥</td>
+                    <td>Story Framework</td>
+                    <td>Create authentic marketing narratives</td>
+                </tr>
+                <tr>
+                    <td>📈</td>
+                    <td>Action Plan</td>
+                    <td>Get your implementation roadmap</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="alert alert-info">
+            <strong>Color Coding:</strong>
+            <ul style="margin-top: 10px;">
+                <li><strong>Gray:</strong> Not yet started</li>
+                <li><strong>Gold/Blue:</strong> Currently active step</li>
+                <li><strong>Green (with ✓):</strong> Completed step</li>
+            </ul>
+        </div>
+
+        <h4>Navigation Buttons</h4>
+        <p>At the bottom of each page:</p>
+        <ul>
+            <li><strong>← Previous:</strong> Return to the previous step</li>
+            <li><strong>Next →:</strong> Advance to the next step (disabled until current step requirements are met)</li>
+        </ul>
+
+        <!-- Step-by-Step Tutorial -->
+        <h2 id="tutorial">Step-by-Step Tutorial</h2>
+
+        <h3>Step 1: Islamic Business Foundation</h3>
+
+        <div class="feature-box">
+            <h4>Purpose</h4>
+            <p>Establish the spiritual foundation that will guide all your business decisions.</p>
+
+            <h4>What You'll Learn</h4>
+            <ul>
+                <li>Five core Islamic principles for business</li>
+                <li>How each principle applies to entrepreneurship</li>
+                <li>The Creed-to-Commerce advantage</li>
+            </ul>
+
+            <h4>Key Principles Covered</h4>
+            <ol>
+                <li><strong>Tawhid (Unity of Purpose)</strong> - Every business decision reflects worship through right intention</li>
+                <li><strong>Amanah (Trust/Responsibility)</strong> - Business as stewardship of Allah's resources</li>
+                <li><strong>Adl (Justice)</strong> - Trust in Allah's provision while taking practical action</li>
+                <li><strong>Ummah (Community)</strong> - Individual success serves collective benefit</li>
+                <li><strong>Niyyah (Business Planning)</strong> - Every action begins with proper intention</li>
+            </ol>
+        </div>
+
+        <h3>Step 2: Market Assessment</h3>
+
+        <div class="feature-box">
+            <h4>Purpose</h4>
+            <p>Understand your current position to receive personalized recommendations.</p>
+
+            <h4>Questions You'll Answer</h4>
+            
+            <p><strong>Question 1: Primary Business Focus</strong></p>
+            <ul>
+                <li>Starting a new business venture</li>
+                <li>Validating a new business venture</li>
+                <li>Scaling a new business venture</li>
+            </ul>
+
+            <p><strong>Question 2: Target Audience Size</strong></p>
+            <ul>
+                <li>Local Muslim community</li>
+                <li>Regional Muslim community</li>
+                <li>Global Muslim community</li>
+            </ul>
+
+            <p><strong>Question 3: Technical Comfort Level</strong></p>
+            <ul>
+                <li>Beginner</li>
+                <li>Intermediate</li>
+                <li>Advanced</li>
+            </ul>
+        </div>
+
+        <div class="alert alert-warning">
+            <strong>Important:</strong> All three questions must be answered to proceed. The "Next →" button remains gray until all questions are answered.
+        </div>
+
+        <h3>Step 3: App Concept Generator</h3>
+
+        <div class="feature-box">
+            <h4>Purpose</h4>
+            <p>Discover app concepts tailored to your business stage and goals.</p>
+
+            <h4>What Happens</h4>
+            <p>Based on your assessment answers, the toolkit automatically generates 3 relevant app concepts from our library of Islamic business applications.</p>
+
+            <h4>Sample App Concepts</h4>
+            <ul>
+                <li><strong>Halal Income Tracker</strong> - Combines financial discipline with Islamic accountability</li>
+                <li><strong>Dua Reminders</strong> - Technology supporting spiritual connection</li>
+                <li><strong>Rizq Tracker</strong> - Trust in Allah's provision while taking practical means</li>
+                <li><strong>Ummah Market Validator</strong> - Serving community through beneficial commerce</li>
+                <li><strong>Barakah Daily Habits</strong> - Muslim professionals integrating faith into daily work</li>
+                <li><strong>The Halal Hustle</strong> - Ethical entrepreneurship within Islamic bounds</li>
+            </ul>
+
+            <h4>How to Select a Concept</h4>
+            <ol>
+                <li>Read through each generated concept</li>
+                <li>Click on the concept card that resonates most with your vision</li>
+                <li>Selected concept will turn green with a ✓ checkmark</li>
+                <li>The "Next →" button will activate once you select a concept</li>
+            </ol>
+        </div>
+
+        <h3>Step 4: Story Framework</h3>
+
+        <div class="feature-box">
+            <h4>Purpose</h4>
+            <p>Develop authentic narratives that connect Islamic values with practical solutions.</p>
+
+            <h4>What You'll See</h4>
+            <p>Based on your selected app concept, you'll receive 3 recommended story frameworks for marketing your application.</p>
+
+            <h4>Sample Story Frameworks</h4>
+            <ul>
+                <li><strong>The Migration Story</strong> - From struggle (Makkah) to success (Madinah) through faith</li>
+                <li><strong>The Day I Realized My 'Hustle' Contradicted My Tawakkul</strong> - Personal crisis leading to Islamic solution</li>
+                <li><strong>How Islamic Financial Principles Saved My Business</strong> - Contrast between conventional and Islamic approaches</li>
+                <li><strong>Why Muslim Entrepreneurs Track Money Differently</strong> - Educational approach showing Islamic distinction</li>
+            </ul>
+
+            <h4>How to Use Story Frameworks</h4>
+            <ul>
+                <li>Review each framework for your selected concept</li>
+                <li>Note the storytelling structure</li>
+                <li>Identify which conversion path matches your goals</li>
+                <li>Use these as templates for blog posts, social media, or presentations</li>
+            </ul>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>Important:</strong> These are frameworks, not scripts. Adapt them to your authentic experience and voice.
+        </div>
+
+        <h3>Step 5: Action Plan</h3>
+
+        <div class="feature-box">
+            <h4>Purpose</h4>
+            <p>Receive a concrete, time-based roadmap for launching your Islamic business app.</p>
+
+            <h4>Your Personalized Action Plan Includes</h4>
+            
+            <p><strong>Week 1-2: Foundation & Planning</strong></p>
+            <ul>
+                <li>Refine your niyyah (intention)</li>
+                <li>Validate with the community</li>
+                <li>Create your MVP spec</li>
+            </ul>
+
+            <p><strong>Week 3-4: Build & Launch</strong></p>
+            <ul>
+                <li>Develop MVP</li>
+                <li>Create your story content</li>
+                <li>Soft launch to community</li>
+            </ul>
+
+            <p><strong>Month 2: Growth & Barakah</strong></p>
+            <ul>
+                <li>Measure community impact</li>
+                <li>Iterate based on feedback</li>
+                <li>Scale with intention</li>
+            </ul>
+
+            <p><strong>Community KPIs (Key Performance Indicators)</strong></p>
+            <ul>
+                <li>Mentorship connections made</li>
+                <li>Halal business opportunities created</li>
+                <li>Educational content consumption</li>
+                <li>Ummah economic impact stories</li>
+            </ul>
+        </div>
+
+        <!-- Features Overview -->
+        <h2 id="features">Features Overview</h2>
+
+        <h3>Interactive Elements</h3>
+
+        <div class="feature-box">
+            <h4>Clickable Buttons</h4>
+            <p>All buttons throughout the toolkit are interactive with hover effects and click feedback.</p>
+        </div>
+
+        <div class="feature-box">
+            <h4>Progress Tracking</h4>
+            <p>Your progress is automatically tracked as you move through steps with visual indicators.</p>
+        </div>
+
+        <div class="feature-box">
+            <h4>Responsive Design</h4>
+            <p>The toolkit adapts to different screen sizes - desktop, tablet, and mobile.</p>
+        </div>
+
+        <!-- Troubleshooting -->
+        <h2 id="troubleshooting">Troubleshooting</h2>
+
+        <h3>Common Issues and Solutions</h3>
+
+        <div class="alert alert-danger">
+            <h4>Issue: App Won't Load</h4>
+            <p><strong>Symptoms:</strong> Blank screen or spinning loader for more than 30 seconds</p>
+            <p><strong>Solutions:</strong></p>
+            <ol>
+                <li>Refresh your browser (press F5 or Cmd+R)</li>
+                <li>Clear your browser cache</li>
+                <li>Try a different browser (Chrome recommended)</li>
+                <li>Check your internet connection</li>
+                <li>Wait a few minutes and try again</li>
+            </ol>
+        </div>
+
+        <div class="alert alert-danger">
+            <h4>Issue: Can't Click "Next" Button</h4>
+            <p><strong>Symptoms:</strong> Next button remains gray and unclickable</p>
+            <p><strong>Solutions:</strong></p>
+            <ol>
+                <li><strong>Step 2:</strong> Make sure you've answered all three assessment questions</li>
+                <li><strong>Step 3:</strong> Verify you've selected an app concept</li>
+                <li>Look for any red error messages on the page</li>
+                <li>Scroll up to ensure you haven't missed a required selection</li>
+            </ol>
+        </div>
+
+        <div class="alert alert-warning">
+            <h4>Issue: Text is Too Small/Large</h4>
+            <p><strong>Solutions:</strong></p>
+            <ul>
+                <li>Zoom in: Ctrl/Cmd + Plus (+)</li>
+                <li>Zoom out: Ctrl/Cmd + Minus (-)</li>
+                <li>Reset: Ctrl/Cmd + Zero (0)</li>
+            </ul>
+        </div>
+
+        <!-- Sharing Your Results -->
+        <h2 id="sharing">Sharing Your Results</h2>
+
+        <h3>How to Share the Toolkit</h3>
+
+        <div class="feature-box">
+            <h4>Share Via Social Media</h4>
+            <p>Post the link on:</p>
+            <ul style="margin-top: 10px;">
+                <li>LinkedIn</li>
+                <li>Twitter/X</li>
+                <li>Facebook</li>
+                <li>WhatsApp groups</li>
+                <li>Email newsletters</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h4>Option 3: Share Screenshots</h4>
+            <ol>
+                <li>Complete the toolkit</li>
+                <li>Take screenshots at each step (especially Step 5: Action Plan)</li>
+                <li>Share screenshots via email, WhatsApp, or social media</li>
+            </ol>
+        </div>
+
+        <h3>Privacy Notice</h3>
+        <div class="alert alert-success">
+            <h4>Your Data</h4>
+            <ul>
+                <li>All selections and responses are processed locally in your browser</li>
+                <li>No personal data is collected or stored on external servers</li>
+                <li>Your selections are not saved after you close your browser</li>
+                <li>No account creation or login required</li>
+            </ul>
+        </div>
+
+        <!-- Technical Information -->
+        <h2 id="technical">Technical Information</h2>
+
+        <h3>Technology Stack</h3>
+        <ul>
+            <li><strong>Framework:</strong> React (JavaScript library for building user interfaces)</li>
+            <li><strong>Hosting:</strong> StackBlitz (online development platform)</li>
+            <li><strong>Styling:</strong> Inline CSS with responsive design</li>
+            <li><strong>Icons:</strong> Unicode emoji characters</li>
+        </ul>
+
+        <h3>Browser Compatibility</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Browser</th>
+                    <th>Minimum Version</th>
+                    <th>Recommended</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Chrome</td>
+                    <td>90+</td>
+                    <td>Latest</td>
+                </tr>
+                <tr>
+                    <td>Firefox</td>
+                    <td>88+</td>
+                    <td>Latest</td>
+                </tr>
+                <tr>
+                    <td>Safari</td>
+                    <td>14+</td>
+                    <td>Latest</td>
+                </tr>
+                <tr>
+                    <td>Edge</td>
+                    <td>90+</td>
+                    <td>Latest</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Performance</h3>
+        <ul>
+            <li><strong>Load Time:</strong> 5-10 seconds on first visit</li>
+            <li><strong>App Size:</strong> Approximately 50KB (very lightweight)</li>
+            <li><strong>Data Usage:</strong> Minimal (under 1MB total)</li>
+        </ul>
+
+        <!-- Additional Resources -->
+        <h2 id="resources">Additional Resources</h2>
+
+        <h3>Recommended Reading</h3>
+
+        <h4>Entrepreneurship</h4>
+        <ul>
+            <li>"The Lean Startup" by Eric Ries (adapt principles through Islamic lens)</li>
+            <li>"Start with Why" by Simon Sinek</li>
+            <li>"The Mom Test" by Rob Fitzpatrick</li>
+        </ul>
+
+        <h3>Community Support</h3>
+        <ul>
+            <li>IslamicFinance.com forums</li>
+            <li>Muslim Business Network groups on LinkedIn</li>
+            <li>Local Islamic business associations</li>
+        </ul>
+
+        <!-- About the Creator -->
+        <h2 id="about">About the Creator</h2>
+
+        <div class="feature-box">
+            <p>
+                The Creed-to-Commerce Toolkit was developed by <strong>Zaid Adib Ansari</strong>, founder of The Balanced Middle Path Academy, LLC and Senior Consultant at Balanced Middle Path Solutions (BMPS).
+            </p>
+
+            <h4>About Zaid Adib Ansari</h4>
+            <p>
+                Zaid is a semi-retired academic and business consultant with over 30 years of experience in higher education across international settings including the United States, UAE, and Egypt. He holds advanced degrees in Criminology and Policy Science and has served in senior leadership roles including Acting Campus Vice President at George Mason University UAE.
+            </p>
+
+            <p>
+                As author of "Cracked Mirrors: Emmett Till to Barack Obama and My Path to Authentic Islam," Zaid integrates Islamic principles into business and educational work, specializing in business intelligence, data analysis, institutional research, and grant writing. Through The Balanced Middle Path Academy, he creates educational content and business tools that align with Islamic values.
+            </p>
+
+            <h4>Mission</h4>
+            <p>
+                To provide tools and resources that help Muslim entrepreneurs build businesses aligned with Islamic values while achieving sustainable profitability.
+            </p>
+        </div>
+
+        <!-- FAQ -->
+        <h2 id="faq">Frequently Asked Questions</h2>
+
+        <div class="feature-box">
+            <h4>Q: Do I need to create an account?</h4>
+            <p><strong>A:</strong> No. The toolkit is completely free and requires no registration.</p>
+        </div>
+
+        <div class="feature-box">
+            <h4>Q: Can I save my progress?</h4>
+            <p><strong>A:</strong> Currently, progress is not saved. Complete the toolkit in one session or take screenshots at each step.</p>
+        </div>
+
+        <div class="feature-box">
+            <h4>Q: Is my data private?</h4>
+            <p><strong>A:</strong> Yes. All processing happens in your browser. No data is sent to external servers.</p>
+        </div>
+
+        <div class="feature-box">
+            <h4>Q: Can I use this toolkit for a non-Islamic business?</h4>
+            <p><strong>A:</strong> The toolkit is specifically designed around Islamic principles. While some concepts may apply generally, it's optimized for faith-based entrepreneurship.</p>
+        </div>
+
+        <div class="feature-box">
+            <h4>Q: What if I'm not Muslim?</h4>
+            <p><strong>A:</strong> Non-Muslims interested in ethical business practices or Islamic entrepreneurship are welcome to use the toolkit as a learning resource.</p>
+        </div>
+
+        <div class="feature-box">
+            <h4>Q: Is there a mobile app version?</h4>
+            <p><strong>A:</strong> The web application is fully responsive and works on mobile devices through your browser. A native mobile app is not currently available.</p>
+        </div>
+
+        <!-- Conclusion -->
+        <h2>Conclusion</h2>
+
+        <div class="alert alert-success">
+            <p>
+                The Creed-to-Commerce Toolkit is designed to help you build an Islamic business application grounded in authentic faith principles while achieving commercial success. By completing all five steps, you'll have:
+            </p>
+
+            <ul style="margin-top: 15px;">
+                <li><span class="checkmark">✓</span> A solid foundation in Islamic business principles</li>
+                <li><span class="checkmark">✓</span> Clear understanding of your market position</li>
+                <li><span class="checkmark">✓</span> A validated app concept aligned with Islamic values</li>
+                <li><span class="checkmark">✓</span> Compelling story frameworks for marketing</li>
+                <li><span class="checkmark">✓</span> An actionable 8-week implementation plan</li>
+            </ul>
+
+            <p style="margin-top: 20px; font-weight: 600; color: #065f46; text-align: center; font-size: 1.1em;">
+                May Allah grant barakah in your entrepreneurial journey and make your business a means of serving the Ummah.
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p style="font-weight: 600; font-size: 0.9em;">Creed-to-Commerce Framework</p>
+            <p style="font-size: 0.85em;">Building Islamic businesses with purpose and profit</p>
+            <hr style="border: none; border-top: 2px solid #f59e0b; margin: 15px 0;">
+            <p style="font-size: 1.1em;"><strong>Created by Zaid Adib Ansari</strong></p>
+            <p style="font-size: 0.85em;">The Balanced Middle Path Academy, LLC</p>
+            <p style="font-size: 0.85em;">Balanced Middle Path Solutions (BMPS)</p>
+            <p style="margin-top: 15px; font-size: 0.75em; color: #92400e;">Version 1.0 | November 2024</p>
+            <p style="margin-top: 10px; font-weight: 600; color: #78350f;">بارك الله فيكم</p>
+            <p style="font-size: 0.8em; color: #92400e;">(May Allah bless you)</p>
+        </div>
+    </div>
+</body>
+</html>
